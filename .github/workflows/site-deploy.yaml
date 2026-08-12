@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
     name: Make and Deploy site
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     environment: netlify
     container: golang:latest
     steps:
