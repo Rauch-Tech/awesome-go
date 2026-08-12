@@ -11,7 +11,7 @@ permissions:
 jobs:
   detect:
     name: Detect PR type
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     outputs:
       is_package_pr: ${{ steps.check.outputs.is_package_pr }}
     steps:
@@ -33,7 +33,7 @@ jobs:
     name: Repository quality checks
     needs: detect
     if: needs.detect.outputs.is_package_pr == 'true'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     environment: action
     container: golang:latest
     permissions:
@@ -80,7 +80,7 @@ jobs:
     name: Post quality report
     needs: [detect, quality]
     if: always() && needs.detect.outputs.is_package_pr == 'true' && needs.quality.result != 'cancelled'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     permissions:
       pull-requests: write
       contents: write
@@ -113,7 +113,7 @@ jobs:
     name: Skip quality checks (non-package PR)
     needs: detect
     if: needs.detect.outputs.is_package_pr == 'false'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     permissions:
       pull-requests: write
     steps:
@@ -132,7 +132,7 @@ jobs:
     name: Enable auto-merge
     needs: [quality, report]
     if: always() && needs.quality.result == 'success' && needs.report.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     permissions:
       contents: write
       pull-requests: write
